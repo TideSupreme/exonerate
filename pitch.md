@@ -1,0 +1,13 @@
+Hello, Sharks!
+
+Every year, over 2,000 innocent people sit in American prisons because the evidence that could free them — DNA results, recanted testimony, an alibi witness — is sitting on someone's desk. A single court clerk. A single overworked public defender. One person who, consciously or not, just didn't file the motion. The entire mechanism of post-conviction relief runs through human gatekeepers, and when that gatekeeper goes on vacation or buries a file, an innocent person stays in a cell. The Innocence Project can't fix this. No legal tech startup can fix this. Because the act of filing a motion requires a person with standing to sign it — and that person is the bottleneck.
+
+We built Exonerate. A platform where exoneration motions file themselves the moment a cryptographic threshold of advocates signs off. No single lawyer can block it. No single clerk can lose it.
+
+Here's why only TideCloak makes this possible. An exoneration motion needs, say, any 3 of 5 designated advocates to sign. In the real world, you'd need a trusted custodian — a law firm partner, a court clerk — to hold the signing key and decide when enough people have agreed. That custodian IS the bottleneck we're trying to eliminate. You can't solve "the gatekeeper problem" by installing another gatekeeper.
+
+Tide's IAMService.doEncrypt lets us seal the motion under a policy — "any 2 of these 3 roles: lead counsel, co-counsel, exoneree" — with no shared key and no custodian holding the decryption key. The key IS the quorum. When the third advocate signs, the motion decrypts itself and auto-files. There's no key sitting in anyone's pocket. There's no server that can be subpoenaed to decrypt it. The motion is the key, and the key is a threshold across the people who SHOULD agree.
+
+We use Tide's doEncrypt/doDecrypt so every piece of evidence — DNA reports, affidavits, recantation transcripts — is sealed so our own servers literally cannot read it. We use DPoP-bound tokens so a stolen session from a public defender's laptop is inert. We use Forseti contracts so the filing policy is enforced in the token itself — no client-side JavaScript can bypass the quorum requirement. And we use IGA change-sets so every addition or removal of an advocate from a motion is cryptographically provable to a judge.
+
+This is a category that cannot exist without TideCloak: a motion that files itself when justice demands it. The 2,000 innocent people released each year after years of waiting? They shouldn't have had to wait for someone to pick up the phone. Exonerate makes the motion the key — and the key no longer sits in anyone's pocket.

@@ -1,0 +1,1 @@
+Partial TideCloak integration: encrypted payload demos and narrow server-side SDK verification exist, but core route protection, quorum authorization, Forseti policy gating, DPoP API enforcement, and global bundle integrity are not production-ready.

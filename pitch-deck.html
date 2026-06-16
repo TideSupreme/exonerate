@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, height=720">
+<title>Exonerate — Pitch Deck</title>
+<style>
+  :root {
+    --brand: #1B4332;
+    --accent: #D4A373;
+    --accent-light: #FAEDCD;
+    --near-black: #1B1B1A;
+    --off-white: #FAFAF9;
+    --muted: #6B6B6A;
+    --border: #E8E8E6;
+    --surface: #FFFFFF;
+    --success: #2D6A4F;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #333;
+    display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    background: var(--off-white);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .slide-cover {
+    background: linear-gradient(160deg, #FAEDCD 0%, #FAFAF9 40%, #E8F0EB 100%);
+    align-items: center; justify-content: center; text-align: center;
+  }
+  .slide-app {
+    background: var(--surface);
+  }
+  .brand-mark { margin-bottom: 20px; }
+  h1 { font-size: 48px; font-weight: 700; color: var(--brand); letter-spacing: -1px; }
+  h2 { font-size: 32px; font-weight: 600; color: var(--brand); }
+  h3 { font-size: 20px; font-weight: 600; color: var(--near-black); }
+  .tagline { font-size: 22px; color: var(--near-black); font-weight: 500; margin-top: 8px; }
+  .subtitle { font-size: 17px; color: var(--muted); max-width: 600px; margin: 16px auto 0; line-height: 1.5; }
+  .body-text { font-size: 18px; color: var(--near-black); line-height: 1.6; }
+  .small-text { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .btn-brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 40px; font-size: 16px; font-weight: 600;
+    border-radius: 12px; border: none;
+    background: var(--brand); color: var(--accent-light);
+    cursor: pointer; box-shadow: 0 2px 8px rgba(27,67,50,0.25);
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600;
+    border-radius: 20px; background: var(--accent-light); color: var(--brand);
+  }
+  .card {
+    background: var(--surface); border-radius: 12px;
+    padding: 24px; border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(27,67,50,0.06);
+  }
+  .slide-content { padding: 64px 80px; flex: 1; display: flex; flex-direction: column; }
+  .slide-content.center { align-items: center; justify-content: center; text-align: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .nav-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--brand); }
+  .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); font-weight: 500; }
+  .nav-links .active { color: var(--brand); }
+  .nav-user { font-size: 13px; color: var(--muted); }
+  .main-content { flex: 1; padding: 40px 48px; overflow: hidden; }
+  .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .progress-bar { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 5px; transition: width 0.3s; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 13px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+  .form-input {
+    width: 100%; padding: 10px 14px; font-size: 15px;
+    border-radius: 6px; border: 1.5px solid var(--border);
+    background: var(--off-white); color: var(--near-black);
+    font-family: inherit; outline: none;
+  }
+  .slide-number {
+    position: absolute; bottom: 24px; right: 40px;
+    font-size: 13px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<div class="slide slide-cover">
+  <div class="brand-mark">
+    <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
+      <rect width="48" height="48" rx="12" fill="#1B4332"/>
+      <path d="M24 12L14 34H34L24 12Z" fill="#D4A373" opacity="0.9"/>
+      <circle cx="24" cy="28" r="4" fill="#FAEDCD"/>
+      <path d="M22 28L24 30L28 26" stroke="#1B4332" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  </div>
+  <h1>Exonerate</h1>
+  <p class="tagline">Motions that file themselves when justice demands it.</p>
+  <p class="subtitle">A cryptographic quorum of advocates unlocks exoneration evidence. No gatekeeper. No delay. No key in anyone's pocket — because the key IS the quorum.</p>
+  <div style="margin-top: 32px; display: flex; gap: 16px; align-items: center;">
+    <div style="display: flex; gap: 8px;">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid var(--accent);opacity:0.4;"></div>
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid var(--accent);opacity:0.6;"></div>
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid var(--accent);opacity:0.9;"></div>
+    </div>
+    <span style="font-size:14px;color:var(--muted);">→</span>
+    <div class="chip">Motion Unsealed ✓</div>
+  </div>
+  <div class="slide-number">1 / 7</div>
+</div>
+
+<!-- Slide 2: The Problem -->
+<div class="slide">
+  <div class="slide-content center">
+    <h2 style="color:var(--brand);">The Problem</h2>
+    <div style="margin-top: 24px; max-width: 720px;">
+      <p class="body-text" style="font-size: 22px; margin-bottom: 24px;">
+        <strong>2,000+ innocent people</strong> are released from American prisons every year because exoneration evidence arrived <em>too late</em>.
+      </p>
+      <p class="body-text" style="margin-bottom: 16px;">
+        Not because the evidence didn't exist. Because a single court clerk, a single DA's paralegal, or a single public defender was the person who had to file it.
+      </p>
+      <div style="display: flex; gap: 24px; justify-content: center; margin-top: 32px;">
+        <div style="text-align: center;">
+          <div style="font-size: 48px; font-weight: 700; color: var(--accent);">1</div>
+          <p class="small-text" style="margin-top: 4px;">Person on vacation</p>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 48px; font-weight: 700; color: var(--accent);">1</div>
+          <p class="small-text" style="margin-top: 4px;">Overwhelmed clerk</p>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 48px; font-weight: 700; color: var(--accent);">1</div>
+          <p class="small-text" style="margin-top: 4px;">Misfiled page</p>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 48px; font-weight: 700; color: var(--brand);">∞</div>
+          <p class="small-text" style="margin-top: 4px;">Years of wrongful imprisonment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">2 / 7</div>
+</div>
+
+<!-- Slide 3: Solution -->
+<div class="slide">
+  <div class="slide-content center">
+    <h2 style="color:var(--brand);">Our Solution</h2>
+    <p class="tagline" style="margin-top: 16px;">Exonerate — the key is no longer a person.</p>
+    <div style="margin-top: 40px; max-width: 780px;">
+      <div class="grid-3">
+        <div class="card" style="text-align: center;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="margin-bottom:12px;">
+            <rect x="6" y="8" width="28" height="24" rx="3" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="12" y1="18" x2="28" y2="18" stroke="var(--accent)" stroke-width="1.5"/>
+            <line x1="12" y1="23" x2="22" y2="23" stroke="var(--accent)" stroke-width="1.5"/>
+          </svg>
+          <h3>Create a Motion</h3>
+          <p class="small-text">Define the exoneration motion, set the quorum threshold (e.g. 3 of 5 advocates). The motion is cryptographically sealed.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="margin-bottom:12px;">
+            <circle cx="20" cy="20" r="16" stroke="var(--accent)" stroke-width="2"/>
+            <path d="M14 20l5 5 8-9" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Advocates Sign</h3>
+          <p class="small-text">Each advocate adds their cryptographic signature. No one holds the full key. The quorum IS the key.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="margin-bottom:12px;">
+            <path d="M10 30l6-20 8 20-8-6h-12" stroke="var(--success)" stroke-width="2" fill="none"/>
+            <circle cx="28" cy="14" r="8" stroke="var(--success)" stroke-width="2" fill="none"/>
+            <path d="M25 14l2 2 4-4" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Auto-Filed</h3>
+          <p class="small-text">Threshold met → motion auto-files. No clerk. No delay. The cryptographic quorum unlocked it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">3 / 7</div>
+</div>
+
+<!-- Slide 4: Why TideCloak (centerpiece) -->
+<div class="slide">
+  <div class="slide-content">
+    <h2 style="color:var(--brand); margin-bottom: 8px;">Why Only TideCloak Makes This Possible</h2>
+    <p class="small-text" style="margin-bottom: 32px;">Without Tide, you'd need a trusted custodian to hold the signing key — that custodian IS the bottleneck.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="chip">doEncrypt / doDecrypt</span>
+        </div>
+        <p class="body-text" style="font-size:16px;">Every piece of evidence is sealed so our servers <strong>physically cannot read it</strong>. DNA reports, affidavits, recantation transcripts — all ciphertext to us. Only the quorum of advocates can decrypt.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="chip">IAMService.doEncrypt</span>
+        </div>
+        <p class="body-text" style="font-size:16px;">Motions sealed under a <strong>policy</strong> — "any 2 of 3 roles: lead counsel, co-counsel, exoneree." The key IS the policy. No shared key, no custodian, no single point of failure.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="chip">DPoP-bound tokens</span>
+        </div>
+        <p class="body-text" style="font-size:16px;">Session bound to device key. A stolen token from a public defender's laptop is <strong>inert</strong>. High-stakes legal work where token theft = game over, neutralized.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="chip">Forseti contracts</span>
+        </div>
+        <p class="body-text" style="font-size:16px;">Filing policy enforced <strong>in the token itself</strong>. No client-side JavaScript can bypass the quorum requirement. The server enforces what the token allows.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">4 / 7</div>
+</div>
+
+<!-- Slide 5: App Screenshot — Login -->
+<div class="slide slide-app">
+  <div class="nav-bar">
+    <div class="nav-brand">
+      <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#1B4332"/><path d="M24 12L14 34H34L24 12Z" fill="#D4A373" opacity="0.9"/><circle cx="24" cy="28" r="4" fill="#FAEDCD"/></svg>
+      Exonerate
+    </div>
+    <div class="nav-links"><span>Dashboard</span><span>Motions</span><span class="active">Evidence</span></div>
+    <div class="nav-user">Advocate</div>
+  </div>
+  <div class="main-content" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#FAEDCD 0%,#FAFAF9 40%,#E8F0EB 100%);">
+    <div style="text-align:center;max-width:400px;">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin-bottom:16px;"><rect width="48" height="48" rx="12" fill="#1B4332"/><path d="M24 12L14 34H34L24 12Z" fill="#D4A373" opacity="0.9"/><circle cx="24" cy="28" r="4" fill="#FAEDCD"/><path d="M22 28L24 30L28 26" stroke="#1B4332" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      <h1 style="font-size:32px;">Exonerate</h1>
+      <p style="font-size:16px;color:var(--near-black);font-weight:500;margin-top:4px;">Motions that file themselves when justice demands it.</p>
+      <div style="margin:24px 0;display:flex;gap:12px;justify-content:center;">
+        <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid var(--accent);margin:0 auto;"></div><span style="font-size:11px;color:var(--muted);">Advocate</span></div>
+        <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid var(--accent);margin:0 auto;"></div><span style="font-size:11px;color:var(--muted);">Counsel</span></div>
+        <div style="text-align:center;"><div style="width:28px;height:28px;border-radius:50%;background:var(--brand);border:3px solid var(--accent);margin:0 auto;"></div><span style="font-size:11px;color:var(--muted);">Exoneree</span></div>
+      </div>
+      <button class="btn-brand">Continue with Tide</button>
+    </div>
+  </div>
+  <div class="slide-number">5 / 7</div>
+</div>
+
+<!-- Slide 6: App Screenshot — Motion Detail -->
+<div class="slide slide-app">
+  <div class="nav-bar">
+    <div class="nav-brand">
+      <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#1B4332"/><path d="M24 12L14 34H34L24 12Z" fill="#D4A373" opacity="0.9"/><circle cx="24" cy="28" r="4" fill="#FAEDCD"/></svg>
+      Exonerate
+    </div>
+    <div class="nav-links"><span>Dashboard</span><span class="active">Motions</span><span>Evidence</span></div>
+    <div class="nav-user">advocate@innocence.org</div>
+  </div>
+  <div class="main-content" style="max-width:700px;margin:0 auto;">
+    <p style="font-size:13px;color:var(--brand);margin-bottom:8px;">← Back to Motions</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">
+      <div><h2 style="margin:0;">State v. Marcus Williams</h2><p class="small-text">Exoneree: Marcus Williams · Created 2026-06-08</p></div>
+      <span class="chip">Collecting</span>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-weight:600;">Signature Progress</span>
+        <span style="font-weight:700;color:var(--accent);">1 / 3</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:33%;"></div></div>
+      <p class="small-text" style="margin-top:8px;">2 more advocate signatures needed to auto-file this motion.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="6" width="10" height="8" rx="2" stroke="var(--success)" stroke-width="1.2"/><path d="M5.5 6V3.5C5.5 2.12 6.62 1 8 1C9.38 1 10.5 2.12 10.5 3.5" stroke="var(--success)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span style="font-size:13px;font-weight:600;color:var(--success);">Decrypted — Only you can see this</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div><span class="form-label">Jurisdiction</span><p style="margin:0;">Cook County, Illinois</p></div>
+        <div><span class="form-label">Motion Type</span><p style="margin:0;">Actual Innocence</p></div>
+      </div>
+    </div>
+    <div class="card" style="text-align:center;padding:32px;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" style="margin-bottom:12px;"><circle cx="20" cy="20" r="18" stroke="var(--accent)" stroke-width="2"/><path d="M13 20L18 25L27 15" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Add Your Signature</h3>
+      <p class="small-text">Your cryptographic signature brings this exoneration motion one step closer to auto-filing.</p>
+      <button class="btn-brand" style="margin-top:12px;">Sign This Motion</button>
+    </div>
+  </div>
+  <div class="slide-number">6 / 7</div>
+</div>
+
+<!-- Slide 7: Vision -->
+<div class="slide slide-cover" style="background:linear-gradient(160deg,#E8F0EB 0%,#FAFAF9 40%,#FAEDCD 100%);">
+  <h2 style="color:var(--brand);">The Key No Longer Sits in Anyone's Pocket</h2>
+  <p class="tagline" style="margin-top:16px;max-width:680px;">
+    Every year, 2,000 innocent people wait for someone to pick up the phone. Exonerate makes the motion the key — fragmented across the people who SHOULD agree, so it files itself the moment justice demands it.
+  </p>
+  <div style="margin-top:40px;display:flex;gap:32px;align-items:center;">
+    <div style="text-align:center;">
+      <div style="font-size:48px;font-weight:700;color:var(--brand);">0</div>
+      <p class="small-text">Human gatekeepers</p>
+    </div>
+    <span style="font-size:32px;color:var(--accent);">→</span>
+    <div style="text-align:center;">
+      <div style="font-size:48px;font-weight:700;color:var(--accent);">∞</div>
+      <p class="small-text">Possibilities for justice</p>
+    </div>
+  </div>
+  <p class="subtitle" style="margin-top:32px;">
+    The Innocence Project can't build this. No legal tech startup can build this.<br/>
+    Only a cryptographic system where no single party holds the signing key makes it possible.<br/>
+    <strong>Only TideCloak.</strong>
+  </p>
+  <div class="slide-number">7 / 7</div>
+</div>
+
+</body>
+</html>

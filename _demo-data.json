@@ -1,0 +1,11 @@
+{
+  "caseName": "State v. Marcus Williams",
+  "exoneree": "Marcus Williams",
+  "jurisdiction": "Cook County, Illinois",
+  "motionType": "Actual Innocence",
+  "description": "Newly discovered DNA evidence from the crime scene excludes Mr. Williams as the perpetrator. The original conviction relied on eyewitness testimony that has since been recanted. Additionally, alibi witnesses place Mr. Williams at his workplace at the time of the offense. The DNA profile matches an individual already in CODIS for unrelated offenses.",
+  "signersNeeded": "3",
+  "label": "DNA Lab Report 4421-B",
+  "evidenceType": "DNA Analysis",
+  "evidenceDescription": "STR analysis of crime scene sample CS-14 reveals a full profile at 15 loci that definitively excludes Marcus Williams. The profile matches CODIS entry 88723. Chain of custody documented. Analysis performed by independent laboratory Genex Laboratories, accredited by ANAB."
+}

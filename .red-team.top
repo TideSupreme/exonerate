@@ -1,0 +1,1 @@
+HIGH — Core motion quorum/signing/filing is a mutable client-side `localStorage` counter, not Forseti/policy-gated cryptographic enforcement.
